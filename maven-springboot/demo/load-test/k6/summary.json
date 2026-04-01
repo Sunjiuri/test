@@ -1,0 +1,200 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 15877,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 0.9505299804749026,
+            "min": 0,
+            "med": 0.8264,
+            "max": 15.7462,
+            "p(90)": 1.64546,
+            "p(95)": 2.0642
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "http_req_blocked": {
+            "min": 0,
+            "med": 0,
+            "max": 10.5498,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.010110001889525735
+        },
+        "http_req_waiting": {
+            "min": 0,
+            "med": 0.5594,
+            "max": 15.7462,
+            "p(90)": 1.42954,
+            "p(95)": 1.781,
+            "avg": 0.7367007306166148
+        },
+        "checks": {
+            "passes": 42072,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "data_sent": {
+            "count": 1450852,
+            "rate": 12078.263285312272
+        },
+        "iteration_duration": {
+            "min": 200.0005,
+            "med": 201.3579,
+            "max": 218.08,
+            "p(90)": 202.4408,
+            "p(95)": 202.9875,
+            "avg": 201.51616531460516
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "avg": 0.003221156389746174,
+            "min": 0,
+            "med": 0,
+            "max": 1.6857,
+            "p(90)": 0
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "max": 6.0959,
+            "p(90)": 0.64218,
+            "p(95)": 0.7606599999999997,
+            "avg": 0.2106080934685394,
+            "min": 0
+        },
+        "data_received": {
+            "count": 3744106,
+            "rate": 31169.476994288452
+        },
+        "http_reqs": {
+            "count": 15877,
+            "rate": 132.17515375855217
+        },
+        "iterations": {
+            "count": 15877,
+            "rate": 132.17515375855217
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 49
+        },
+        "http_req_duration": {
+            "avg": 0.9505299804749026,
+            "min": 0,
+            "med": 0.8264,
+            "max": 15.7462,
+            "p(90)": 1.64546,
+            "p(95)": 2.0642,
+            "thresholds": {
+                "p(95)<500": false,
+                "p(99)<1000": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 0.005252957107765949,
+            "min": 0,
+            "med": 0,
+            "max": 3.7874,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+                "GET / status is 200": {
+                    "name": "GET / status is 200",
+                    "path": "::GET / status is 200",
+                    "id": "fb7388cea09e059e3078957f22889284",
+                    "passes": 3232,
+                    "fails": 0
+                },
+                "GET / body is Hello World": {
+                    "passes": 3232,
+                    "fails": 0,
+                    "name": "GET / body is Hello World",
+                    "path": "::GET / body is Hello World",
+                    "id": "364ab20a42e56c3fb964551e207a461d"
+                },
+                "GET /orm/sql/mybatis-plus status is 200": {
+                    "id": "8e00e81c089dcac7e379d72f0fffcfa6",
+                    "passes": 2327,
+                    "fails": 0,
+                    "name": "GET /orm/sql/mybatis-plus status is 200",
+                    "path": "::GET /orm/sql/mybatis-plus status is 200"
+                },
+                "GET /orm/sql/mybatis-plus has sql": {
+                    "name": "GET /orm/sql/mybatis-plus has sql",
+                    "path": "::GET /orm/sql/mybatis-plus has sql",
+                    "id": "e5974ddb62128665aa7ba36eee99b181",
+                    "passes": 2327,
+                    "fails": 0
+                },
+                "GET /calc status is 200": {
+                    "name": "GET /calc status is 200",
+                    "path": "::GET /calc status is 200",
+                    "id": "75f8a1fda1bb5f3c6479f87464bc74d6",
+                    "passes": 7164,
+                    "fails": 0
+                },
+                "GET /calc has answer": {
+                    "name": "GET /calc has answer",
+                    "path": "::GET /calc has answer",
+                    "id": "82ac4a0152b9ad6039564b854b6328ea",
+                    "passes": 7164,
+                    "fails": 0
+                },
+                "GET /calc answer is correct": {
+                    "path": "::GET /calc answer is correct",
+                    "id": "5d69550ef15fbb9a3e96176c9d8592e8",
+                    "passes": 7164,
+                    "fails": 0,
+                    "name": "GET /calc answer is correct"
+                },
+                "GET /lucky status is 200": {
+                    "name": "GET /lucky status is 200",
+                    "path": "::GET /lucky status is 200",
+                    "id": "00d194a18487704cbbb061493885b18a",
+                    "passes": 3154,
+                    "fails": 0
+                },
+                "GET /lucky has name": {
+                    "name": "GET /lucky has name",
+                    "path": "::GET /lucky has name",
+                    "id": "20d556f3827ec3f1d1321db2c31813c8",
+                    "passes": 3154,
+                    "fails": 0
+                },
+                "GET /lucky number in range": {
+                    "name": "GET /lucky number in range",
+                    "path": "::GET /lucky number in range",
+                    "id": "df2f2f5d5cb098bc3153d13471092237",
+                    "passes": 3154,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

@@ -1,0 +1,84 @@
+name: k6-load-gate
+
+on:
+  pull_request:
+    paths:
+      - 'demo/**'
+      - '.github/workflows/k6-load-gate.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'demo/**'
+      - '.github/workflows/k6-load-gate.yml'
+  workflow_dispatch:
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: demo
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Build
+        run: mvn -q -DskipTests package
+
+      - name: Start app
+        run: |
+          nohup mvn -q spring-boot:run > app.log 2>&1 &
+          echo $! > app.pid
+
+      - name: Wait for app to be ready
+        run: |
+          for i in {1..60}; do
+            if curl -sSf http://localhost:8080/ > /dev/null; then
+              echo "Application is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application failed to start in time"
+          tail -n 200 app.log || true
+          exit 1
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run k6 gate
+        env:
+          BASE_URL: http://localhost:8080
+          CI_MODE: "true"
+          P95_MS: "500"
+          P99_MS: "1000"
+          ERROR_RATE: "0.01"
+          CHECK_RATE: "0.99"
+        run: |
+          k6 run --summary-export load-test/k6/summary.json load-test/k6/hello-controller.js
+
+      - name: Upload load test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-load-artifacts
+          path: |
+            demo/load-test/k6/summary.json
+            demo/app.log
+
+      - name: Stop app
+        if: always()
+        run: |
+          if [ -f app.pid ]; then
+            kill $(cat app.pid) || true
+          fi
